@@ -7,13 +7,16 @@ from sentence_transformers import SentenceTransformer
 import sys
 model = SentenceTransformer("all-MiniLM-L6-v2") #384
 load_dotenv()
+env_path = Path(__file__).resolve().parent / ".env"
+
+load_dotenv(dotenv_path=env_path)
 my_api_key=os.getenv("GROQ_API_KEY")
 
 if not my_api_key:
     raise ValueError("API key kaha hai bhai")
 
 client=Groq(api_key=my_api_key)
-groqmodel="llama-3.3-70b-versatile"
+groqmodel="openai/gpt-oss-120b"
 
 documents = [
     "Employees receive 24 days of paid leave per year.",
